@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kas Karang Taruna</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+	
+	<!-- Trik Khusus untuk iPhone/iOS -->
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+</head>
+<body>
+
+    <!-- LAYAR LOGIN -->
+    <section id="login-screen">
+        <div class="login-box">
+            <h2>Login Sistem</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Masuk</button>
+			
+			<!-- +++ TOMBOL INSTALL KUSTOM +++ -->
+            <!-- Secara default disembunyikan pakai style="display: none;" -->
+            <button id="btn-install" style="display: none; margin-top: 15px; background-color: #ff9800; color: white;">
+                📲 Install Aplikasi ke HP
+            </button>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SEKRETARIS (Disembunyikan secara default) -->
+    <section id="sekretaris-dashboard" style="display: none;">
+        <header>
+            <h2>Halo, Sekretaris</h2>
+            <button onclick="logout()">Logout</button>
+        </header>
+        <div class="menu-grid">
+            <button onclick="showInputKas()">Catat Uang Masuk/Keluar</button>
+            <button onclick="showMembers()">Data Anggota</button>
+        </div>
+    </section>
+
+    <!-- DASHBOARD ADMIN (Disembunyikan secara default) -->
+    <section id="admin-dashboard" style="display: none;">
+        <header>
+            <h2>Halo, Admin</h2>
+            <button onclick="logout()">Logout</button>
+        </header>
+        <div class="menu-grid">
+            <button onclick="showReports()">Laporan Keuangan</button>
+            <button onclick="showSettings()">Pengaturan (Link Google Sheets)</button>
+        </div>
+    </section>
+
+    <!-- TEMPAT MENU LAINNYA (Misal: Form Input Kas, Laporan, Settings) -->
+    <!-- Nanti kita tambahkan seksi-seksi ini satu per satu -->
+
+    <script src="js/app.js"></script>
+    <script>
+        // Mendaftarkan Service Worker untuk PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+	
+	<!-- LAYAR PENGATURAN ADMIN (Hanya bisa diakses Admin) -->
+    <section id="pengaturan-screen" style="display: none;">
+        <header>
+            <button onclick="kembaliKeDashboard()">⬅ Kembali</button>
+            <h2>Pengaturan Sistem</h2>
+        </header>
+        
+        <div style="padding: 15px;">
+            <h3>Integrasi Database</h3>
+            <p style="font-size: 14px; color: #555; margin-bottom: 15px;">
+                Masukkan URL Web App dari Google Apps Script untuk menghubungkan catatan kas dengan Google Sheets secara *real-time*.
+            </p>
+
+            <label>Link Web App (Google Sheets):</label><br>
+            <input type="url" id="link-sheets" placeholder="https://script.google.com/macros/s/..." style="width: 100%; margin-bottom: 20px; padding: 10px; font-size: 14px;"><br>
+
+            <button onclick="simpanPengaturan()" style="width: 100%; padding: 12px; background-color: #2196F3; color: white; border: none; font-weight: bold; border-radius: 5px;">Simpan Pengaturan</button>
+            
+            <hr style="margin: 25px 0;">
+            
+            <h3 style="color: #d32f2f;">Zona Berbahaya</h3>
+            <button onclick="resetDataLokal()" style="width: 100%; padding: 12px; background-color: #f44336; color: white; border: none; font-weight: bold; border-radius: 5px;">Hapus Semua Data Lokal di HP Ini</button>
+        </div>
+    </section>
+	
+	<!-- LAYAR LAPORAN KEUANGAN -->
+    <section id="laporan-screen" style="display: none;">
+        <header>
+            <button onclick="kembaliKeDashboard()">⬅ Kembali</button>
+            <h2>Laporan Keuangan</h2>
+        </header>
+        
+        <div style="padding: 15px;">
+            <!-- Kartu Ringkasan -->
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div style="background: #e8f5e9; padding: 10px; border-radius: 5px; flex: 1;">
+                    <p style="font-size: 12px; margin: 0; color: #555;">Total Pemasukan</p>
+                    <h3 id="total-masuk" style="margin: 5px 0; color: #2e7d32;">Rp 0</h3>
+                </div>
+                <div style="background: #ffebee; padding: 10px; border-radius: 5px; flex: 1;">
+                    <p style="font-size: 12px; margin: 0; color: #555;">Total Pengeluaran</p>
+                    <h3 id="total-keluar" style="margin: 5px 0; color: #c62828;">Rp 0</h3>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; text-align: center; border: 1px solid #bbdefb;">
+                <p style="font-size: 14px; margin: 0; color: #555;">Saldo Kas Saat Ini</p>
+                <h2 id="saldo-akhir" style="margin: 5px 0; color: #1565c0;">Rp 0</h2>
+            </div>
+
+            <!-- Tabel Riwayat -->
+            <h3>Riwayat Transaksi</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    <thead>
+                        <tr style="background: #f1f1f1;">
+                            <th style="padding: 8px; border: 1px solid #ccc; text-align: left;">Waktu & Keterangan</th>
+                            <th style="padding: 8px; border: 1px solid #ccc; text-align: right;">Nominal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-laporan-body">
+                        <!-- Data akan dimunculkan di sini oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

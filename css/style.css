@@ -1,0 +1,170 @@
+/* === 1. PENGATURAN DASAR (RESET) === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; /* Warna abu-abu terang seperti background Facebook/WA */
+    color: #333;
+    display: flex;
+    justify-content: center;
+}
+
+/* === 2. BINGKAI APLIKASI (MOBILE VIEW) === */
+/* Jika dibuka di laptop, bentuknya akan tetap memanjang seperti HP */
+section {
+    width: 100%;
+    max-width: 480px; /* Ukuran standar maksimal layar HP */
+    background-color: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding-bottom: 20px;
+}
+
+/* === 3. HEADER (BAGIAN ATAS) === */
+header {
+    background-color: #2e7d32; /* Hijau elegan */
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+header button {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* Khusus Header Admin (Warna Biru) */
+#admin-dashboard header {
+    background-color: #1565c0;
+}
+
+/* === 4. LAYAR LOGIN === */
+#login-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2e7d32;
+}
+
+.login-box {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    width: 85%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #2e7d32;
+}
+
+/* === 5. FORM INPUT (KOTAK ISIAN) === */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px; /* Ukuran ini mencegah iPhone nge-zoom otomatis */
+    background-color: #fafafa;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #2e7d32;
+    outline: none;
+    background-color: #fff;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* === 6. TOMBOL (BUTTON) === */
+button {
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98); /* Efek membal saat ditekan */
+}
+
+/* Tombol Menu di Dashboard */
+.menu-grid {
+    padding: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+.menu-grid button {
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: left;
+    position: relative;
+}
+
+.menu-grid button:hover {
+    background-color: #f1f8e9;
+    border-color: #2e7d32;
+}
+
+/* === 7. TABEL LAPORAN === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: white;
+}
+
+th {
+    background-color: #f5f5f5;
+    color: #333;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+td {
+    border-bottom: 1px solid #eee;
+}
+
+/* === 8. UTILITAS TAMBAHAN === */
+hr {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+}
